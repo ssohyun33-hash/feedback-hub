@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Represents a restaurant listing.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the restaurant." },
+        "address": { "type": "string", "description": "The physical address." },
+        "description": { "type": "string", "description": "A brief description." },
+        "rating": { "type": "number", "description": "Average rating." },
+        "reviewCount": { "type": "number", "description": "Total number of reviews." },
+        "imageUrl": { "type": "string", "description": "Main image URL." },
+        "createdBy": { "type": "string", "description": "User ID of the creator." }
+      },
+      "required": ["name", "address", "createdBy"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Represents a user review for a restaurant.",
+      "type": "object",
+      "properties": {
+        "restaurantId": { "type": "string", "description": "The restaurant being reviewed." },
+        "userId": { "type": "string", "description": "The user who wrote the review." },
+        "userName": { "type": "string", "description": "The display name of the reviewer." },
+        "rating": { "type": "number", "description": "Rating from 1 to 5." },
+        "comment": { "type": "string", "description": "The review text." },
+        "adminComment": { "type": "string", "description": "Official response from administration." },
+        "photos": { "type": "array", "items": { "type": "string" }, "description": "List of photo URLs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the review was created." }
+      },
+      "required": ["restaurantId", "userId", "rating", "comment", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Represents a user in the system.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "description": "Public display name." },
+        "email": { "type": "string", "description": "User email." },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User role." }
+      },
+      "required": ["displayName", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/restaurants/{restaurantId}": {
+      "schema": "Restaurant",
+      "description": "Collection of restaurant listings."
+    },
+    "/restaurants/{restaurantId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Subcollection of reviews for a restaurant."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profile data."
+    }
+  }
+}

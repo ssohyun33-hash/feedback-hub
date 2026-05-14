@@ -1,0 +1,8 @@
+{
+  "name": "Rat Millo Exclusive",
+  "description": "The official menu review and community feedback platform for Rat Millo establishment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
